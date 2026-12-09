@@ -4,8 +4,19 @@
 import { chromium } from "playwright";
 
 const URL = process.argv[2] ?? "http://localhost:3100/";
+// Protected Vercel previews: run under `vc env run -- node scripts/demo.mjs <url>`
+// and the CLI's short-lived token rides along as a header. It's set on the
+// context, not via page.route: routing pushes every request through this
+// script and throttled the 80 frame downloads to a crawl. The site loads
+// nothing cross-origin, so the header only ever reaches the deployment.
+const token = process.env.VERCEL_OIDC_TOKEN;
 const browser = await chromium.launch({ headless: false, args: ["--start-maximized"] });
-const page = await (await browser.newContext({ viewport: null })).newPage();
+const page = await (
+  await browser.newContext({
+    viewport: null,
+    extraHTTPHeaders: token ? { "x-vercel-trusted-oidc-idp-token": token } : undefined,
+  })
+).newPage();
 browser.on("disconnected", () => process.exit(0));
 
 const wheel = async (px, notches, gap) => {
