@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The stacked-layers "E" from the Layers logo, gold on espresso. -->
+  <rect width="512" height="512" rx="104" fill="#24150e"/>
+  <g fill="none" stroke="#b39a6b" stroke-width="30" stroke-linecap="round">
+    <ellipse cx="256" cy="168" rx="128" ry="40"/>
+    <path d="M128 252 A128 40 0 0 0 384 252"/>
+    <path d="M128 338 A128 40 0 0 0 384 338"/>
+  </g>
+</svg>
