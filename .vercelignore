@@ -2,3 +2,5 @@
 harness-output
 .playwright-mcp
 source-media
+.env*
+.vercel

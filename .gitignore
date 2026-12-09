@@ -50,3 +50,6 @@ next-env.d.ts
 # playwright harness output
 /harness-output/
 /.playwright-mcp/
+
+.vercel
+.env*
