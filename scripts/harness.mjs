@@ -77,7 +77,7 @@ async function checkLoader() {
   const t0 = Date.now();
   await page.goto(URL, { waitUntil: "commit" });
   await page.waitForSelector('[role="status"]', { timeout: 15000 });
-  const wordmark = await page.locator('[role="status"] span').first().textContent();
+  const wordmark = await page.locator('[role="status"] [role="img"]').getAttribute("aria-label");
   const shots = [];
   for (const ms of [400, 1200]) {
     const wait = ms - (Date.now() - t0);

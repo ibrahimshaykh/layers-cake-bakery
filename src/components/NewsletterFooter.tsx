@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { brand, footer, newsletter } from "@/content/site";
 import Reveal from "./Reveal";
+import LayersLogo from "./LayersLogo";
 
 export default function NewsletterFooter() {
   const [joined, setJoined] = useState(false);
@@ -52,7 +53,7 @@ export default function NewsletterFooter() {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
             <div>
-              <p className="font-display text-3xl text-cream normal-case">{brand.name}</p>
+              <LayersLogo className="w-40 text-cream" />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/60">{footer.blurb}</p>
             </div>
             {footer.columns.map((col) => (

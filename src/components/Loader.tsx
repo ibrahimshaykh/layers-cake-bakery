@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { brand } from "@/content/site";
+import LayersLogo from "./LayersLogo";
 import { loadFrames } from "@/lib/frames";
 import { getLenis } from "@/lib/scroll";
 
@@ -15,7 +16,7 @@ const MAX_SHOW_MS = 9000;
 const EXIT_MS = 800;
 
 /**
- * The opening curtain: an espresso screen with the wordmark, a light band
+ * The opening curtain: an espresso screen with the Layers logo, a light band
  * sweeping across it, and a hairline drawing in underneath. It lifts once
  * the cake's frames are decoded (and the wordmark has had its moment), so
  * the hero is fully ready the instant it's revealed.
@@ -68,23 +69,21 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       }`}
     >
       <div className="flex flex-col items-center px-6">
-        <span
-          className={`bg-clip-text font-serif text-[13vw] leading-none font-light text-transparent uppercase transition-[letter-spacing,opacity] duration-1000 ease-out md:text-[6.4vw] ${
-            leaving ? "tracking-[0.32em] opacity-0" : "tracking-[0.22em] opacity-100"
+        <LayersLogo
+          label="Layers"
+          className={`w-[72vw] max-w-135 transition-[scale,opacity] duration-1000 ease-out md:w-[36vw] ${
+            leaving ? "scale-[1.08] opacity-0" : "scale-100 opacity-100"
           }`}
           style={{
-            // A soft cream face with a bright band and a caramel glint that
-            // travels right to left across the letters.
+            // The logo's own gold, with a bright band and a caramel glint
+            // that travel right to left across the letters.
+            backgroundColor: "transparent",
             backgroundImage:
-              "linear-gradient(100deg, rgb(250 243 234 / 0.42) 0%, rgb(250 243 234 / 0.42) 34%, #ffffff 47%, #dcae78 53%, rgb(250 243 234 / 0.42) 66%, rgb(250 243 234 / 0.42) 100%)",
+              "linear-gradient(100deg, rgb(179 154 107 / 0.55) 0%, rgb(179 154 107 / 0.55) 34%, #fff8ec 47%, #dcae78 53%, rgb(179 154 107 / 0.55) 66%, rgb(179 154 107 / 0.55) 100%)",
             backgroundSize: "260% 100%",
             animation: "shine-sweep 2.4s cubic-bezier(0.44, 0, 0.24, 1) forwards",
-            // Optical centring: tracking adds space after the last letter too.
-            marginRight: "-0.22em",
           }}
-        >
-          {brand.name}
-        </span>
+        />
         <span
           className="mt-6 h-px w-40 origin-left bg-cream/25 md:w-56"
           style={{ animation: "loader-rule 2.5s cubic-bezier(0.65, 0, 0.35, 1) forwards" }}

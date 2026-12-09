@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { brand, nav } from "@/content/site";
+import { nav } from "@/content/site";
 import { onAnchorClick } from "@/lib/scroll";
+import LayersLogo from "./LayersLogo";
 
 function BagIcon() {
   return (
@@ -57,8 +58,8 @@ export default function Nav() {
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <a href="#top" onClick={go} className="font-display text-lg tracking-tight text-cream normal-case md:text-xl">
-          {brand.name}
+        <a href="#top" onClick={go} aria-label="Layers, back to top" className="text-cream">
+          <LayersLogo className="w-28 md:w-36" />
         </a>
         <div className="flex items-center gap-1">
           <nav className="hidden items-center gap-7 text-xs font-semibold tracking-[0.18em] text-cream uppercase lg:flex">

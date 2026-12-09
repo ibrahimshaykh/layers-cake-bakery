@@ -4,10 +4,10 @@
 
 export const brand = {
   name: "layers",
-  fullName: "Layers Cake Bakery",
+  fullName: "Layers Bakeshop",
   tagline: "Cake, built the slow way.",
   // Shown under the wordmark on the loading screen.
-  loaderLine: "Est. Riverside",
+  loaderLine: "Bakeshop",
   email: "hello@layers.cake",
 };
 
@@ -41,89 +41,241 @@ export type Flavor = {
   name: string;
   kicker: string;
   description: string;
-  slice: string;
-  whole: string;
+  // Whole cake, approximately 2.5 lb. Prices in PKR, as listed on layers.pk.
+  price: string;
   tag?: string;
-  family: "chocolate" | "classic";
-  // Placeholder product shot, cropped from the hero's own footage. Swap
-  // for real photography of each flavour.
+  family: "chocolate" | "three-milk" | "classic";
+  // Product photo from layers.pk.
   image: string;
 };
 
 export const menu = {
   eyebrow: "The menu",
   title: "Every cake",
-  sub: "Six layers, always. Every flavour comes by the slice or as a whole cake, finished to order the morning you pick it up.",
+  sub: "23 cakes, every one about 2.5 lb and baked fresh. Order online for delivery, or pick up from your nearest Layers.",
   filters: [
     { id: "all", label: "Everything" },
     { id: "chocolate", label: "Chocolate" },
+    { id: "three-milk", label: "Three milk" },
     { id: "classic", label: "Classics" },
   ] as const,
+  // How many cards show before "Show all".
+  initialCount: 9,
+  size: "2.5 lb",
 };
 
+// The Layers cake menu, as listed on layers.pk.
 export const flavors: Flavor[] = [
   {
-    id: "dark-chocolate-truffle",
-    name: "Dark Chocolate Truffle",
-    kicker: "The one that started it",
-    description: "Six layers of dark cocoa sponge, whipped ganache, and chocolate pearls.",
-    slice: "$9",
-    whole: "$62",
-    tag: "Bestseller",
-    family: "chocolate",
-    image: "/menu/whole.webp",
+    id: "honey",
+    name: "Honey",
+    kicker: "Seven caramelized layers",
+    description: "Seven layers of soft, caramelized honey cake sandwiched between a cloud-like burnt honey and dulce de leche whipped cream.",
+    price: "Rs 2,900",
+    tag: "Signature",
+    family: "classic",
+    image: "/cakes/honey.jpg",
+  },
+  {
+    id: "three-milk",
+    name: "Three Milk",
+    kicker: "Soaked three ways",
+    description: "Vanilla sponge soaked in three kinds of milk: whole, evaporated and condensed.",
+    price: "Rs 2,500",
+    family: "three-milk",
+    image: "/cakes/three-milk.jpg",
   },
   {
     id: "salted-caramel",
     name: "Salted Caramel",
     kicker: "Sweet, then salty",
-    description: "Brown butter sponge, salted caramel cream, and a slow caramel drip.",
-    slice: "$8",
-    whole: "$58",
+    description: "Salted caramel and cream cheese on a moist vanilla sponge.",
+    price: "Rs 2,700",
     family: "classic",
-    image: "/menu/drip.webp",
-  },
-  {
-    id: "vanilla-bean-rose",
-    name: "Vanilla Bean & Rose",
-    kicker: "Soft and floral",
-    description: "Madagascar vanilla sponge, rose mascarpone cream, candied petals.",
-    slice: "$8",
-    whole: "$58",
-    tag: "New",
-    family: "classic",
-    image: "/menu/cut.webp",
-  },
-  {
-    id: "pistachio-honey",
-    name: "Pistachio Honey",
-    kicker: "Toasted, nutty, golden",
-    description: "Toasted pistachio sponge, honey mascarpone, crushed pistachio shell.",
-    slice: "$9",
-    whole: "$64",
-    family: "classic",
-    image: "/menu/lift.webp",
+    image: "/cakes/salted-caramel.jpg",
   },
   {
     id: "red-velvet",
-    name: "Classic Red Velvet",
-    kicker: "Cocoa-kissed classic",
-    description: "Cocoa-kissed red sponge, cream cheese frosting, velvet crumb.",
-    slice: "$8",
-    whole: "$56",
-    family: "chocolate",
-    image: "/menu/slice.webp",
+    name: "Red Velvet",
+    kicker: "The classic",
+    description: "Cream cheese frosting on a velvety soft red sponge.",
+    price: "Rs 2,500",
+    family: "classic",
+    image: "/cakes/red-velvet.jpg",
   },
   {
-    id: "chocolate-crunch",
-    name: "Chocolate Crunch",
-    kicker: "Monthly drop",
-    description: "Milk chocolate sponge, malt cream, and a shower of crackling chocolate pearls.",
-    slice: "$9",
-    whole: "$64",
-    tag: "Monthly drop",
+    id: "raffaello",
+    name: "Raffaello",
+    kicker: "Coconut and white chocolate",
+    description: "Super moist vanilla sponge with loads of Raffaello and white chocolate.",
+    price: "Rs 3,400",
+    family: "classic",
+    image: "/cakes/raffaello.jpg",
+  },
+  {
+    id: "nutella",
+    name: "Nutella",
+    kicker: "All hazelnut",
+    description: "Made from 100% Nutella and imported cream.",
+    price: "Rs 2,600",
     family: "chocolate",
-    image: "/menu/burst.webp",
+    image: "/cakes/nutella.jpg",
+  },
+  {
+    id: "milky-malt",
+    name: "Milky Malt",
+    kicker: "Malt and cocoa",
+    description: "Imported malt blended with premium cocoa and fresh cream.",
+    price: "Rs 2,000",
+    family: "chocolate",
+    image: "/cakes/milky-malt.jpg",
+  },
+  {
+    id: "lotus-three-milk",
+    name: "Lotus Three Milk",
+    kicker: "Biscoff meets tres leches",
+    description: "Lotus Biscoff spread and cream cheese on a fluffy, milky vanilla sponge, with Lotus crumbs on the sides.",
+    price: "Rs 3,400",
+    family: "three-milk",
+    image: "/cakes/lotus-three-milk.jpg",
+  },
+  {
+    id: "lotus",
+    name: "Lotus",
+    kicker: "Caramelized biscuit",
+    description: "Lotus Biscoff spread with cream cheese on a fluffy vanilla sponge, topped with crushed Lotus biscuits.",
+    price: "Rs 3,200",
+    family: "classic",
+    image: "/cakes/lotus.jpg",
+  },
+  {
+    id: "all-chocolate-dreamcake",
+    name: "All Chocolate Dreamcake",
+    kicker: "Chocolate, all the way",
+    description: "Light, creamy artisan chocolate icing topped with a chocolate disc and a dusting of imported cocoa.",
+    price: "Rs 3,100",
+    family: "chocolate",
+    image: "/cakes/all-chocolate-dreamcake.jpg",
+  },
+  {
+    id: "chocolate-dreamcake",
+    name: "Chocolate Dreamcake",
+    kicker: "Mousse-soft",
+    description: "A luscious chocolate mousse cake, made with lots of love.",
+    price: "Rs 3,100",
+    family: "chocolate",
+    image: "/cakes/chocolate-dreamcake.jpg",
+  },
+  {
+    id: "ferrero-rocher",
+    name: "Ferrero Rocher",
+    kicker: "Crowned with Rochers",
+    description: "Made from 100% Ferrero hazelnut chocolate and roasted nuts, with Ferrero Rochers on top.",
+    price: "Rs 3,800",
+    tag: "Bestseller",
+    family: "chocolate",
+    image: "/cakes/ferrero-rocher.jpg",
+  },
+  {
+    id: "ferrero-classic",
+    name: "Ferrero Classic",
+    kicker: "Hazelnut and roasted nuts",
+    description: "Made from 100% Ferrero hazelnut chocolate and roasted nuts.",
+    price: "Rs 2,800",
+    family: "chocolate",
+    image: "/cakes/ferrero-classic.jpg",
+  },
+  {
+    id: "dairy-milk",
+    name: "Dairy Milk",
+    kicker: "Milk chocolate to the last bite",
+    description: "Nothing but light Dairy Milk chocolate, till the last bite.",
+    price: "Rs 2,700",
+    family: "chocolate",
+    image: "/cakes/dairy-milk.jpg",
+  },
+  {
+    id: "coffee",
+    name: "Coffee",
+    kicker: "A sweet sense of coffee",
+    description: "Light cream cheese icing with a sweet sense of coffee.",
+    price: "Rs 2,500",
+    family: "classic",
+    image: "/cakes/coffee.jpg",
+  },
+  {
+    id: "heaven",
+    name: "Heaven",
+    kicker: "Double chocolate sponge",
+    description: "Light chocolate icing on a double layer of soft chocolate sponge.",
+    price: "Rs 2,400",
+    family: "chocolate",
+    image: "/cakes/heaven.jpg",
+  },
+  {
+    id: "pistachio",
+    name: "Pistachio",
+    kicker: "Fresh-ground pistachio",
+    description: "Premium pistachio cream layered on a vanilla sponge, finished with finely ground fresh pistachios.",
+    price: "Rs 3,300",
+    family: "classic",
+    image: "/cakes/pistachio.jpg",
+  },
+  {
+    id: "german-fudge",
+    name: "German Fudge",
+    kicker: "Melts in your mouth",
+    description: "Authentic fudge so light it melts in your mouth.",
+    price: "Rs 2,300",
+    family: "chocolate",
+    image: "/cakes/german-fudge.jpg",
+  },
+  {
+    id: "belgian-malt",
+    name: "Belgian Malt",
+    kicker: "Pure Belgian chocolate",
+    description: "Made from the purest Belgian chocolate.",
+    price: "Rs 2,700",
+    family: "chocolate",
+    image: "/cakes/belgian-malt.jpg",
+  },
+  {
+    id: "parisian-7-layers",
+    name: "Parisian 7 Layers",
+    kicker: "Three mousses, seven layers",
+    description: "Super moist chocolate sponge layered with dark, milk and white chocolate mousses, all under a rich chocolate icing.",
+    price: "Rs 3,000",
+    tag: "Signature",
+    family: "chocolate",
+    image: "/cakes/parisian-7-layers.jpg",
+  },
+  {
+    id: "pistachio-three-milk",
+    name: "Pistachio Three Milk",
+    kicker: "Pistachio tres leches",
+    description: "Moist, rich pistachio tres leches under our signature chocolate ganache, with crushed pistachios on the sides.",
+    price: "Rs 2,900",
+    family: "three-milk",
+    image: "/cakes/pistachio-three-milk.jpg",
+  },
+  {
+    id: "hersheys",
+    name: "Hershey's Cake",
+    kicker: "Creamy fudge icing",
+    description: "Chocolate sponge with a creamy fudge icing, layered with a thin, silky imported chocolate.",
+    price: "Rs 2,100",
+    family: "chocolate",
+    image: "/cakes/hersheys.jpg",
+  },
+  {
+    id: "dubai-dreamcake",
+    name: "Dubai Dreamcake",
+    kicker: "Pistachio kadayif",
+    description: "Crisp pistachio kadayif and silky milk chocolate under a thick chocolate disc, on our house moist sponge.",
+    price: "Rs 3,500",
+    tag: "New",
+    family: "chocolate",
+    image: "/cakes/dubai-dreamcake.jpg",
   },
 ];
 
@@ -225,7 +377,7 @@ export const leftOut = {
 
 export const celebrations = {
   title: "Make it an occasion",
-  sub: "Whole cakes from $56. Order 48 hours ahead for a tiered cake or a custom message piped on top.",
+  sub: "Whole cakes from Rs 2,000. Order 48 hours ahead for a tiered cake or a custom message piped on top.",
   offers: [
     {
       title: "Custom cakes",
@@ -241,11 +393,11 @@ export const celebrations = {
   cardsEyebrow: "Add a card",
   cardsTitle: "Say it with cake",
   cards: [
-    { title: "Custom message", body: "Your words, handwritten on heavy cardstock.", price: "$2" },
-    { title: "Happy birthday", body: "Bright, festive and ready for candles.", price: "$2" },
-    { title: "Just for you", body: "For thinking-of-you moments and small surprises.", price: "$2" },
-    { title: "With love", body: "Anniversaries, Valentine's, long-distance hugs.", price: "$2" },
-    { title: "Congrats!", body: "Graduations, promotions and proud-of-you days.", price: "$2" },
+    { title: "Custom message", body: "Your words, handwritten on heavy cardstock.", price: "Rs 200" },
+    { title: "Happy birthday", body: "Bright, festive and ready for candles.", price: "Rs 200" },
+    { title: "Just for you", body: "For thinking-of-you moments and small surprises.", price: "Rs 200" },
+    { title: "With love", body: "Anniversaries, Valentine's, long-distance hugs.", price: "Rs 200" },
+    { title: "Congrats!", body: "Graduations, promotions and proud-of-you days.", price: "Rs 200" },
   ],
 };
 
@@ -340,6 +492,6 @@ export const footer = {
       ],
     },
   ],
-  bottomLeft: "Open Tue–Sun · Free delivery over $80",
+  bottomLeft: "Open Tue–Sun · Delivery across the city",
   bottomRight: "Downtown · Northside · Citywide",
 };
