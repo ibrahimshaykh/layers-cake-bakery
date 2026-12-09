@@ -42,6 +42,15 @@ for (const [x, y] of [[0.3, 0.4], [0.7, 0.6], [0.5, 0.5]]) {
 // Slowly through the cake sequence...
 await wheel(100, Math.ceil((height * 3.3) / 100), 140);
 await page.waitForTimeout(1200);
+// ...then into the menu, clicking through each category.
+await wheel(100, 6, 140);
+await page.waitForTimeout(800);
+for (const tab of await page.getByRole("tab").all()) {
+  await tab.click();
+  await page.waitForTimeout(1800);
+}
+await page.getByRole("tab").first().click();
+await page.waitForTimeout(800);
 // ...then the rest of the page at a reading pace.
 while (await page.evaluate(() => innerHeight + scrollY < document.documentElement.scrollHeight - 4)) {
   await wheel(100, 4, 120);
