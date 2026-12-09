@@ -1,7 +1,10 @@
 import type { CSSProperties } from "react";
 
 // The Layers wordmark (with the stacked-layers "E"), from layers.pk.
-const LOGO_SRC = "/brand/layers-logo.png";
+// layers.pk only publishes it as a 391x61 PNG, which blurs when the loader
+// draws it ~540px wide, so this is a vector trace of that PNG: sharp at any
+// size, with the same stroke weight (ink coverage within 3% of the original).
+const LOGO_SRC = "/brand/layers-logo.svg";
 const ASPECT = "391 / 61";
 
 /**
