@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Layers Cake Bakery
 
-## Getting Started
+Marketing site for Layers, with a scroll-scrubbed cake sequence in the hero.
+Next.js (App Router) + Tailwind, GSAP ScrollTrigger for the scroll animation,
+and Lenis for smooth scrolling.
 
-First, run the development server:
+## Develop
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+All copy, prices and contact details live in [`src/content/site.ts`](src/content/site.ts).
+Menu card images in `public/menu/` are placeholders cropped from the hero
+footage; swap them for real photos of each flavour.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Hero frames
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The cake sequence is generated from `source-media/cake-sequence-source.mp4`:
 
-## Learn More
+```bash
+npm run frames
+```
 
-To learn more about Next.js, take a look at the following resources:
+This writes transparent WebP frames to `public/frames/` (desktop, 1152×648)
+and `public/frames-mobile/` (960×540). The page decodes the whole sequence
+behind the loading screen, so scrolling never waits on a frame; see
+[`src/lib/frames.ts`](src/lib/frames.ts).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Playwright harness
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+With the dev server running on port 3100 (`npx next dev -p 3100`):
 
-## Deploy on Vercel
+```bash
+npm run harness                        # everything
+npm run harness -- --only hero         # loader | hero | sections
+npm run harness -- --url https://...   # any deployment
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **loader**: the wordmark shows, and the cake is already drawn when the curtain lifts.
+- **hero**: scrolls the hero down and back up with real wheel input, on desktop,
+  desktop at 4× CPU throttle, and a phone. Fails if the cake skips more than
+  4 frames in a paint, if frames go missing, or (unthrottled) if paints are slow.
+- **sections**: screenshots every section at desktop and phone sizes, and fails
+  on console errors or sideways overflow.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Screenshots and `report.json` land in `harness-output/`. The browser runs headed
+with its window off-screen, because headless Chromium renders on the CPU and
+makes every page's paint timings look terrible. Pass `--headless` to run in CI;
+paint timing is then reported but not graded.

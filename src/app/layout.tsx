@@ -1,32 +1,43 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Archivo_Black, Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Heavy display face for headings, light serif only for the loader's
+// wordmark, and a clean sans for everything else.
+const archivoBlack = Archivo_Black({
+  variable: "--font-archivo-black",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300"],
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Layers Cake Bakery",
-  description: "Cake, built the slow way. Layer by layer, baked fresh every morning.",
+  title: "Layers — Cake, built the slow way",
+  description:
+    "Six layers of sponge and cream, stacked by hand every morning. Order whole cakes and slices from Layers Cake Bakery.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${archivoBlack.variable} ${cormorant.variable} ${manrope.variable}`}
+    >
       <head>
         {/* Start the hero's first frame with the document rather than after
-            the JS bundle parses — it gates the hero's first paint. The
-            media queries mirror SMALL_SCREEN_QUERY in ScrollCakeHero, so a
-            phone preloads the small set it will actually use and doesn't
-            pay for a full-size frame it never draws. */}
+            the JS bundle parses. The media queries mirror SMALL_SCREEN_QUERY
+            in lib/frames.ts, so a phone preloads the small set it will
+            actually use. */}
         <link
           rel="preload"
           as="image"
@@ -42,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           media="(max-width: 820px)"
         />
       </head>
-      <body className="bg-cream text-cocoa antialiased">{children}</body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

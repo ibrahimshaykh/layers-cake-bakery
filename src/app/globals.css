@@ -1,13 +1,23 @@
 @import "tailwindcss";
 
+/* Layers palette. The structure mirrors the reference site's (one dark
+   "ink" brand colour, a warm cream, a metallic accent, and a backdrop that
+   darkens down the page); the colours are ours: cocoa instead of navy,
+   caramel instead of gold, blush where the reference used a lighter blue. */
 :root {
   --color-cream: #faf3ea;
   --color-cream-dark: #f1e6d6;
   --color-cocoa: #3a2318;
   --color-cocoa-light: #6b4a35;
+  --color-espresso: #24150e;
   --color-blush: #e8b4a8;
-  --color-blush-dark: #d68f80;
-  --color-caramel: #b5794a;
+  --color-blush-dark: #c97f6f;
+  --color-caramel: #c08a52;
+  --color-caramel-light: #dcae78;
+  /* Text colour that follows the backdrop. GradientBackdrop rewrites this
+     on scroll: cocoa over the light top of the page, cream once the
+     backdrop has turned dark near the bottom. */
+  --ink: #3a2318;
 }
 
 @theme inline {
@@ -17,22 +27,104 @@
   --color-cream-dark: var(--color-cream-dark);
   --color-cocoa: var(--color-cocoa);
   --color-cocoa-light: var(--color-cocoa-light);
+  --color-espresso: var(--color-espresso);
   --color-blush: var(--color-blush);
   --color-blush-dark: var(--color-blush-dark);
   --color-caramel: var(--color-caramel);
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-inter);
+  --color-caramel-light: var(--color-caramel-light);
+  --color-ink: var(--ink);
+  --font-display: var(--font-archivo-black);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
 }
 
 body {
   background: var(--color-cream);
-  color: var(--color-cocoa);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
 }
 
-/* No global `scroll-behavior: smooth` here: it fights GSAP ScrollTrigger's
-   own scrub easing on every wheel tick — the browser's native smooth-scroll
-   interpolation and GSAP's RAF-driven updates each try to own the scroll
-   position, and the result is a pinned/scrubbed section that stutters or
-   reads as "stuck" under real mouse-wheel/trackpad input. Nav anchor links
-   get their smooth jump from JS instead (see Nav.tsx). */
+/* In the base layer so utilities like normal-case can still override it. */
+@layer base {
+  .font-display {
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Lenis owns the scroll. Its own stylesheet, inlined: without these the
+   browser's native smooth-scroll and Lenis both try to animate the same
+   scroll position. There is still no global `scroll-behavior: smooth`. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Loader: a light band sweeps across the wordmark, and a hairline draws
+   in underneath it. */
+@keyframes shine-sweep {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -130% 0;
+  }
+}
+@keyframes loader-rule {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+/* Underline that wipes in from the left on hover. */
+.story-link {
+  position: relative;
+}
+.story-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.story-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

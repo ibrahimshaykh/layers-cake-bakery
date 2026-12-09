@@ -46,3 +46,7 @@ next-env.d.ts
 
 # local tool auth/session state
 .semgrep/
+
+# playwright harness output
+/harness-output/
+/.playwright-mcp/

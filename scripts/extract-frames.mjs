@@ -54,14 +54,17 @@ const HEIGHT = 1080;
 // math (which works from the aspect ratio, not the pixel dimensions) is
 // identical for either.
 //
-// These sizes are a sharpness-vs-decoded-memory trade. The canvas draws
-// the frame at roughly the viewport width, times the device pixel ratio:
-// ~2500 device px on a Retina laptop, ~1560 on a 390pt phone at DPR 2.
-// The previous 1280 / 640 sets were upscaled ~2x into that and looked
-// soft. These land much closer to native while keeping the resident
-// window affordable (see the window constants in ScrollCakeHero).
-const DESKTOP_WIDTH = 1600;
-const DESKTOP_HEIGHT = 900;
+// These sizes are a sharpness-vs-decoded-memory trade: the hero now keeps
+// every frame decoded for the life of the page (see src/lib/frames.ts), so
+// the whole set has to fit in memory at width*height*4 bytes per frame.
+//
+// Desktop is 1152 wide, which is exactly what the browser used to resize
+// the old 1600px set down to at decode time anyway. Storing it at that size
+// skips the resize, which was ~1.6s of the loader's wait on its own, and
+// cuts the download by a third. Side by side on a 1440px laptop, the drawn
+// cake is indistinguishable from the 1600 set.
+const DESKTOP_WIDTH = 1152;
+const DESKTOP_HEIGHT = 648;
 const MOBILE_OUT_DIR = path.join(projectRoot, "public", "frames-mobile");
 const MOBILE_WIDTH = 960;
 const MOBILE_HEIGHT = 540;
@@ -375,7 +378,7 @@ async function main() {
     ]);
 
     console.log(`Done. ${available} frames written to ${OUT_DIR} and ${MOBILE_OUT_DIR}`);
-    console.log(`Set FRAME_COUNT in ScrollCakeHero.tsx to ${available}.`);
+    console.log(`Set SOURCE_FRAME_COUNT in src/lib/frames.ts to ${available}.`);
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }
